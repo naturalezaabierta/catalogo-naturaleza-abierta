@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedido confirmado · Naturaleza Abierta</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/tienda.css"></head><body><header class="top" id="top"></header>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedido confirmado · Naturaleza Abierta</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/tienda.css?v=3"></head><body><header class="top" id="top"></header>
 <main class="narrow"><div id="v"><p style="margin:30px 0">Cargando…</p></div></main>
-<footer id="foot"></footer><script src="assets/js/app.js"></script>
+<footer id="foot"></footer><script src="assets/js/app.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (async function(){
@@ -13,7 +13,7 @@
   if(e.estado!=='pagado'){ $('#v').innerHTML='<div class="sec" style="margin-top:30px"><h3>Tu pago aún no está confirmado</h3><p>Estado: '+esc(e.estado)+'. '+esc(e.nota||'')+'</p></div><a class="btn" href="pago.html?tipo='+(e.tipo==='reserva'?'reserva':'pedido')+'">Volver a pagar</a> <a class="btn wa" href="'+wlink('Hola Valentina, necesito ayuda con mi pedido '+id)+'" target="_blank">Hablar con Valentina</a>'; return; }
   R = (R&&R.ok)?R:{items:[],total_usd:e.total_usd,total_bs:0};
   const bs = R.total_bs? ' · Bs '+Number(R.total_bs).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}) : '';
-  const codigo='NA-'+tel.slice(-5), link='https://catalogo.naturalezaabierta.com/?ref='+codigo;
+  const codigo='NA-'+tel.slice(-5); NA.store.set('na_mi_codigo',codigo); const link='https://catalogo.naturalezaabierta.com/?ref='+codigo;
   const num=id.replace(/^(PED|RES)-/,'');
   const wa='<div class="sec"><h3>¿Dudas con tu '+(e.tipo==='reserva'?'reserva':'pedido')+'?</h3><p>Escríbele a Valentina cuando quieras. Ella ya tiene tu '+(e.tipo==='reserva'?'reserva':'pedido')+' y todo lo que llenaste aquí.</p><a class="btn wa block" style="margin-top:12px" href="'+wlink('Hola Valentina, ya pagué mi '+(e.tipo==='reserva'?'reserva ':'pedido ')+id)+'" target="_blank">Hablar con Valentina</a></div>';
   const correo=R.correo?'<div class="sec"><h3>Te lo enviamos al correo</h3><p>Tu resumen'+(e.tipo==='reserva'?', tus entradas con QR':', los datos de envío')+' y tu código de referido llegan a <b>'+esc(R.correo)+'</b>.</p></div>':'';

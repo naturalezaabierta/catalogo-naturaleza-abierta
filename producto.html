@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Producto · Naturaleza Abierta</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/tienda.css"></head><body><header class="top" id="top"></header>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Producto · Naturaleza Abierta</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/tienda.css?v=3"></head><body><header class="top" id="top"></header>
 <main class="wrap">
 <div class="crumbs"><a href="index.html">Tienda</a> / <span id="cc">…</span> / <span id="cn">…</span></div>
 <div class="banner" id="refBanner"></div>
 <div id="v"><p>Cargando…</p></div>
 </main>
-<footer id="foot"></footer><script src="assets/js/app.js"></script>
+<footer id="foot"></footer><script src="assets/js/app.js?v=3"></script>
 <script>
 (async function(){ NA.init(); const {$,esc}=NA; const id=NA.qs('id');
 
@@ -30,9 +30,9 @@
   $('#v').innerHTML='<div class="prod">'+g.html+'<div><span class="tag">'+esc(p.categoria)+'</span><h1>'+esc(p.nombre)+'</h1><p style="color:var(--muted)">'+esc(p.resumen_corto||'')+'</p><div class="price">'+NA.fmtUsd(p.precio)+'</div><div class="bs">'+(NA.state.tasa?'Bs '+NA.fmtBs(p.precio).replace('Bs ','')+' a tasa BCV ('+NA.state.tasa.toLocaleString('es-VE')+')':'')+'</div>'
   +(p.incluye?'<p style="margin-top:12px"><b>Incluye:</b> '+esc(p.incluye)+'</p>':'')
   +(disp?'<div class="row" style="margin:18px 0 6px"><div class="qty"><button id="m">−</button><span id="n">1</span><button id="pl">+</button></div><button class="btn ochre" id="add"></button></div><div class="bs" id="totbs"></div><div style="height:10px"></div><a class="btn wa block" id="wa" href="#">Pedir con Valentina por WhatsApp</a><p class="note">Paga aquí mismo con verificación automática, o deja que Valentina te guíe. Precios en dólares y en bolívares a tasa BCV. Si es tu primera compra, recibes tu código de referido.</p>':'<p class="tag" style="margin-top:16px">No disponible por ahora</p>')
-  +'</div></div>'+nivelesHtml(p,'este producto')+sec('Descripción',p.descripcion)+sec('Beneficios',p.beneficios)+sec('Ideal para',p.ideal_para)
+  +'<br><button class="btn ghost block" id="share" style="margin-top:8px">Compartir y ganar '+(NA.pct(p.comision_n1)||'')+(NA.pct(p.comision_n1)?'%':'')+'</button>'+'</div></div>'+nivelesHtml(p,'este producto')+sec('Descripción',p.descripcion)+sec('Beneficios',p.beneficios)+sec('Ideal para',p.ideal_para)
   +(rel.length?'<h2 class="sect">También te puede interesar</h2><div class="rel">'+rel.map(r=>'<a class="card" href="producto.html?id='+encodeURIComponent(r.id)+'"><div class="im"><img loading="lazy" src="'+esc((NA.medios(X,r).find(m=>m.tipo==='imagen')||{url:NA.imgOf(r)}).url)+'" alt=""></div><div class="bd"><h3>'+esc(r.nombre)+'</h3><div class="pr">'+NA.fmtUsd(r.precio)+'</div></div></a>').join('')+'</div>':'');
-  g.bind(); if(!disp)return;
+  g.bind(); document.getElementById('share').onclick=()=>NA.compartir('producto.html',p.id,p.nombre,NA.pct(p.comision_n1)); if(!disp)return;
   function calc(){ $('#n').textContent=qty; $('#add').textContent='Agregar al pedido · '+NA.fmtUsd(p.precio*qty); $('#totbs').textContent=NA.state.tasa?'Total en bolívares: '+NA.fmtBs(p.precio*qty):''; }
   $('#m').onclick=()=>{qty=Math.max(1,qty-1);calc();}; $('#pl').onclick=()=>{qty=Math.min(20,qty+1);calc();}; calc();
   $('#add').onclick=()=>{NA.cart.add(p.id,qty);NA.track('AddToCart',{content_ids:[p.id],content_name:p.nombre,content_type:'product'});location.href='carrito.html';};

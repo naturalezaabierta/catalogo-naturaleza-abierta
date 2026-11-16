@@ -122,6 +122,34 @@ const NA = (function(){
   function showMsg(el, tipo, txt){ el.className='msg show '+tipo; el.textContent = txt; }
   function hideMsg(el){ el.className='msg'; }
 
+
+  /* ---------- Compartir y ganar ---------- */
+  function normCodigo(v){
+    v = String(v||'').trim().toUpperCase();
+    if(/^NA-\d{5}$/.test(v)) return v;
+    const d = v.replace(/\D/g,''); return d.length>=10 ? 'NA-'+d.slice(-5) : '';
+  }
+  const miCodigo = () => store.get('na_mi_codigo','') || '';
+  function compartir(pagina, id, nombre, comision){
+    const base = 'https://catalogo.naturalezaabierta.com/'+pagina+'?id='+encodeURIComponent(id);
+    const lanzar = (cod) => {
+      const url = base + (cod ? '&ref='+cod : '');
+      const txt = 'Mira '+nombre+' en Naturaleza Abierta 🌿';
+      track('Share',{content_ids:[id]},true);
+      if(navigator.share){ navigator.share({title:nombre, text:txt, url}).catch(()=>{}); }
+      else window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank');
+    };
+    const c = miCodigo();
+    if(c){ lanzar(c); return; }
+    const o = document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML = '<div class="sec" style="max-width:420px;width:100%;margin:0"><h3>Comparte y gana'+(comision?' '+comision+'%':'')+'</h3><p>Escribe tu código de referido (NA-12345) o tu teléfono, y las compras que lleguen por tu enlace serán tuyas. Si aún no tienes código, lo recibes con tu primera compra.</p><div class="field" style="margin-top:10px"><input id="shc" placeholder="NA-12345 o 0412 1234567"></div><div class="msg" id="shm"></div><div class="row"><button class="btn" id="shok">Compartir</button><button class="btn ghost" id="shno">Compartir sin código</button></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('#shok').onclick = () => { const cod = normCodigo(o.querySelector('#shc').value); if(!cod){ showMsg(o.querySelector('#shm'),'err','Escribe un código NA-12345 o un teléfono válido.'); return; } store.set('na_mi_codigo',cod); o.remove(); lanzar(cod); };
+    o.querySelector('#shno').onclick = () => { o.remove(); lanzar(''); };
+    o.onclick = e => { if(e.target===o) o.remove(); };
+  }
+
   function init(){ pixel(); chrome(); initRef(); }
-  return {$, $$, esc, rpc, hook, store, init, getRef, state, fmtUsd, fmtBs, bsLine, pct, catalogo, extra, medios, videoHtml, comisiones, imgOf, cart, track, waLink, qs, copiar, soloDig, showMsg, hideMsg, WA, HOOK_VERIFICAR, HOOK_CORREOS, SB_URL};
+  return {$, $$, esc, rpc, hook, store, init, getRef, state, fmtUsd, fmtBs, bsLine, pct, compartir, miCodigo, normCodigo, catalogo, extra, medios, videoHtml, comisiones, imgOf, cart, track, waLink, qs, copiar, soloDig, showMsg, hideMsg, WA, HOOK_VERIFICAR, HOOK_CORREOS, SB_URL};
 })();
