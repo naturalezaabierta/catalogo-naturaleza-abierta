@@ -87,3 +87,17 @@ h2.sect{font-size:28px;margin:38px 0 4px}.sub{color:var(--muted);font-size:14px;
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:10px 0 40px}
 .note{font-size:13px;color:var(--muted);margin-top:8px}
 .resumen .l{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.resumen .t{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700}
+/* ---- web ancho (no afecta teléfono ni tablet) ---- */
+@media(min-width:1100px){
+ .wrap{max-width:1680px;padding:0 clamp(40px,5vw,110px)}
+ .heroban{border-radius:34px;min-height:560px;margin:32px 0 12px}
+ .heroban .tx{flex:1 1 55%;padding:72px 64px;gap:22px}
+ .heroban h1{font-size:clamp(52px,5vw,84px)}
+ .heroban p{font-size:19px;max-width:560px}
+ .heroban .ph{flex:1 1 45%;min-height:560px}
+ .heroban .bt a{height:52px;padding:0 28px;font-size:15px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+ .card h3{font-size:20px}
+ h2.sect{font-size:34px}
+ .cta{padding:56px}
+}
